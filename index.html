@@ -104,27 +104,11 @@
 
     .authorship-summary {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 190px));
+      justify-content: center;
       gap: 18px;
-      padding-top: 18px;
+      padding-top: 20px;
       border-top: 1px solid rgba(255,255,255,0.18);
-    }
-
-    .authorship-item {
-      text-align: center;
-    }
-
-    .authorship-number {
-      display: block;
-      font-size: 1.45em;
-      font-weight: bold;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .authorship-label {
-      font-size: 0.85em;
-      color: #ddd;
     }
 
     .metrics-note {
@@ -163,10 +147,14 @@
         padding: 50px 7%;
       }
 
-      .metric-summary,
-      .authorship-summary {
+      .metric-summary {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8px;
+      }
+
+      .authorship-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
       }
 
       .metric-card {
@@ -177,8 +165,7 @@
         font-size: 1.8em;
       }
 
-      .metric-label,
-      .authorship-label {
+      .metric-label {
         font-size: 0.75em;
       }
     }
@@ -193,6 +180,7 @@
     <a href="#research">Research</a>
     <a href="#publications">Publications & Presentations</a>
     <a href="#astro">Astrophotography</a>
+    <a href="cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
   </nav>
 
   <!-- Home -->
@@ -247,17 +235,13 @@
       </div>
 
       <div class="authorship-summary">
-        <div class="authorship-item">
-          <span class="authorship-number" id="first-author-count">—</span>
-          <span class="authorship-label">First author</span>
+        <div class="metric-card">
+          <span class="metric-number" id="first-author-count">—</span>
+          <span class="metric-label">First-author publications</span>
         </div>
-        <div class="authorship-item">
-          <span class="authorship-number" id="second-author-count">—</span>
-          <span class="authorship-label">Second author</span>
-        </div>
-        <div class="authorship-item">
-          <span class="authorship-number" id="other-coauthor-count">—</span>
-          <span class="authorship-label">Other co-author</span>
+        <div class="metric-card">
+          <span class="metric-number" id="coauthor-count">—</span>
+          <span class="metric-label">Co-authored publications</span>
         </div>
       </div>
 
@@ -310,10 +294,10 @@
 
         document.getElementById("first-author-count").textContent =
           Number(data.first_author || 0).toLocaleString();
-        document.getElementById("second-author-count").textContent =
-          Number(data.second_author || 0).toLocaleString();
-        document.getElementById("other-coauthor-count").textContent =
-          Number(data.other_coauthor || 0).toLocaleString();
+        const coauthoredPublications =
+          Number(data.second_author || 0) + Number(data.other_coauthor || 0);
+        document.getElementById("coauthor-count").textContent =
+          coauthoredPublications.toLocaleString();
 
         const list = document.getElementById("publication-list");
         list.replaceChildren();
