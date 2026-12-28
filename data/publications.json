@@ -1,0 +1,312 @@
+{
+  "source": "SciX",
+  "library_id": "itgKW-LlQQaFw36p1N7ghA",
+  "library_url": "https://scixplorer.org/user/libraries/itgKW-LlQQaFw36p1N7ghA",
+  "updated_utc": "2026-12-28T21:55:37Z",
+  "total_publications": 12,
+  "first_author": 5,
+  "second_author": 1,
+  "other_coauthor": 6,
+  "author_not_matched": 0,
+  "total_citations": 164,
+  "h_index": 7,
+  "g_index": 10,
+  "i10_index": 6,
+  "papers": [
+    {
+      "title": "The LBT Y$_{\\rm p}$ Project VI: Gas-Phase Chemical Abundance Patterns of Metal-Poor Nebulae",
+      "authors": [
+        "Rogers, Noah S. J.",
+        "Skillman, Evan D.",
+        "Pogge, Richard W.",
+        "Aver, Erik",
+        "Weller, Miqaela K.",
+        "Berg, Danielle A.",
+        "Salzer, John J.",
+        "Miller, John H., Jr",
+        "Speigel, Jayde",
+        "Strom, Allison L."
+      ],
+      "year": "2026",
+      "journal": "arXiv e-prints",
+      "bibcode": "2026arXiv261030289R",
+      "doi": "10.48550/arXiv.2610.30289",
+      "url": "https://scixplorer.org/abs/2026arXiv261030289R/abstract",
+      "author_position": 5
+    },
+    {
+      "title": "Evidence for Enhanced Helium Enrichment from Asteroseismology",
+      "authors": [
+        "Weller, Miqaela K.",
+        "Pinsonneault, Marc H.",
+        "Johnson, Jennifer A.",
+        "Shunyu Yao, Charles"
+      ],
+      "year": "2026",
+      "journal": "arXiv e-prints",
+      "bibcode": "2026arXiv260905604W",
+      "doi": "10.48550/arXiv.2609.05604",
+      "url": "https://scixplorer.org/abs/2026arXiv260905604W/abstract",
+      "author_position": 1
+    },
+    {
+      "title": "The LBT Y<SUB>p</SUB> Project. II. MODS Spectra, Physical Conditions, and Oxygen Abundances in Local Metal-poor Nebulae",
+      "authors": [
+        "Rogers, Noah S. J.",
+        "Skillman, Evan D.",
+        "Pogge, Richard W.",
+        "Aver, Erik",
+        "Weller, Miqaela K.",
+        "Berg, Danielle A.",
+        "Salzer, John J.",
+        "Miller, John H., Jr.",
+        "Speigel, Jayde",
+        "Strom, Allison L."
+      ],
+      "year": "2026",
+      "journal": "The Astrophysical Journal",
+      "bibcode": "2026ApJ..1008..238R",
+      "doi": "10.3847/1538-4357/ae87a0",
+      "url": "https://scixplorer.org/abs/2026ApJ..1008..238R/abstract",
+      "author_position": 5
+    },
+    {
+      "title": "The LBT Y<SUB>p</SUB> Project. III. LUCI Spectra of Metal-poor Nebulae",
+      "authors": [
+        "Weller, Miqaela K.",
+        "Pogge, Richard W.",
+        "Skillman, Evan D.",
+        "Aver, Erik",
+        "Rogers, Noah S. J.",
+        "Berg, Danielle A.",
+        "Salzer, John J.",
+        "Miller, John H., Jr.",
+        "Spiegel, Jayde"
+      ],
+      "year": "2026",
+      "journal": "The Astrophysical Journal",
+      "bibcode": "2026ApJ..1008..239W",
+      "doi": "10.3847/1538-4357/ae879d",
+      "url": "https://scixplorer.org/abs/2026ApJ..1008..239W/abstract",
+      "author_position": 1
+    },
+    {
+      "title": "The LBT Y<SUB>p</SUB> Project. I. An Improved Determination of the Primordial Helium Abundance-Project Description, Sample Selection, Observations, and Methodology",
+      "authors": [
+        "Skillman, Evan D.",
+        "Pogge, Richard W.",
+        "Aver, Erik",
+        "Rogers, Noah S. J.",
+        "Weller, Miqaela K.",
+        "Olive, Keith A.",
+        "Berg, Danielle A.",
+        "Salzer, John J.",
+        "Miller, John H., Jr.",
+        "Spiegel, Jayde",
+        "Yeh, Tsung-Han",
+        "Fields, Brian D."
+      ],
+      "year": "2026",
+      "journal": "The Astrophysical Journal",
+      "bibcode": "2026ApJ..1008..237S",
+      "doi": "10.3847/1538-4357/ae879f",
+      "url": "https://scixplorer.org/abs/2026ApJ..1008..237S/abstract",
+      "author_position": 5
+    },
+    {
+      "title": "The LBT Y<SUB>p</SUB> Project. IV. A New Value of the Primordial Helium Abundance",
+      "authors": [
+        "Aver, Erik",
+        "Skillman, Evan D.",
+        "Pogge, Richard W.",
+        "Rogers, Noah S. J.",
+        "Weller, Miqaela K.",
+        "Olive, Keith A.",
+        "Berg, Danielle A.",
+        "Salzer, John J.",
+        "Miller, John H., Jr.",
+        "Méndez-Delgado, José Eduardo"
+      ],
+      "year": "2026",
+      "journal": "The Astrophysical Journal",
+      "bibcode": "2026ApJ..1008..240A",
+      "doi": "10.3847/1538-4357/ae879b",
+      "url": "https://scixplorer.org/abs/2026ApJ..1008..240A/abstract",
+      "author_position": 5
+    },
+    {
+      "title": "The LBT Y<SUB>p</SUB> Project. V. Cosmological Implications of a New Determination of Primordial <SUP>4</SUP>He",
+      "authors": [
+        "Yeh, Tsung-Han",
+        "Olive, Keith A.",
+        "Fields, Brian D.",
+        "Aver, Erik",
+        "Pogge, Richard W.",
+        "Rogers, Noah S. J.",
+        "Skillman, Evan D.",
+        "Weller, Miqaela K."
+      ],
+      "year": "2026",
+      "journal": "The Astrophysical Journal",
+      "bibcode": "2026ApJ..1008..241Y",
+      "doi": "10.3847/1538-4357/ae879c",
+      "url": "https://scixplorer.org/abs/2026ApJ..1008..241Y/abstract",
+      "author_position": 8
+    },
+    {
+      "title": "Constraints on the Galactic Chemical Evolution of <SUP>3</SUP>He",
+      "authors": [
+        "Weller, Miqaela K.",
+        "Weinberg, David H."
+      ],
+      "year": "2026",
+      "journal": "Monthly Notices of the Royal Astronomical Society",
+      "bibcode": "2026MNRAS.551g1467W",
+      "doi": "10.1093/mnras/stag1467",
+      "url": "https://scixplorer.org/abs/2026MNRAS.551g1467W/abstract",
+      "author_position": 1
+    },
+    {
+      "title": "Metals versus Non-metals: Chemical Evolution of Hydrogen and Helium Isotopes in the Milky Way",
+      "authors": [
+        "Johnson, James W.",
+        "Weller, Miqaela K.",
+        "Cooke, Ryan J."
+      ],
+      "year": "2025",
+      "journal": "arXiv e-prints",
+      "bibcode": "2025arXiv251008689J",
+      "doi": "10.48550/arXiv.2510.08689",
+      "url": "https://scixplorer.org/abs/2025arXiv251008689J/abstract",
+      "author_position": 2
+    },
+    {
+      "title": "The Milky Way Radial Metallicity Gradient as an Equilibrium Phenomenon: Why Old Stars Are Metal Rich",
+      "authors": [
+        "Johnson, James W.",
+        "Weinberg, David H.",
+        "Blanc, Guillermo A.",
+        "Bonaca, Ana",
+        "Rudie, Gwen C.",
+        "Lu, Yuxi (Lucy)",
+        "Reichardt Chu, Bronwyn",
+        "Griffith, Emily J.",
+        "Sit, Tawny",
+        "Johnson, Jennifer A.",
+        "Dubay, Liam O.",
+        "Weller, Miqaela K.",
+        "Boyea, Daniel A.",
+        "Bird, Jonathan C."
+      ],
+      "year": "2025",
+      "journal": "The Astrophysical Journal",
+      "bibcode": "2025ApJ...988....8J",
+      "doi": "10.3847/1538-4357/addbe5",
+      "url": "https://scixplorer.org/abs/2025ApJ...988....8J/abstract",
+      "author_position": 12
+    },
+    {
+      "title": "Modelling the Galactic Chemical Evolution of Helium",
+      "authors": [
+        "Weller, Miqaela K.",
+        "Weinberg, David H.",
+        "Johnson, James W."
+      ],
+      "year": "2025",
+      "journal": "Monthly Notices of the Royal Astronomical Society",
+      "bibcode": "2025MNRAS.538.1517W",
+      "doi": "10.1093/mnras/staf373",
+      "url": "https://scixplorer.org/abs/2025MNRAS.538.1517W/abstract",
+      "author_position": 1
+    },
+    {
+      "title": "Mapping progenitors of binary black holes and neutron stars with binary population synthesis",
+      "authors": [
+        "Weller, Miqaela K.",
+        "Johnson, Jennifer A."
+      ],
+      "year": "2023",
+      "journal": "Monthly Notices of the Royal Astronomical Society",
+      "bibcode": "2023MNRAS.520..935W",
+      "doi": "10.1093/mnras/stad181",
+      "url": "https://scixplorer.org/abs/2023MNRAS.520..935W/abstract",
+      "author_position": 1
+    }
+  ],
+  "metrics_raw": {
+    "basic_stats": {
+      "number of papers": 12,
+      "normalized paper count": 2.6075396825396826,
+      "total number of reads": 2179,
+      "average number of reads": 181.58333333333334,
+      "median number of reads": 96.5,
+      "recent number of reads": 917,
+      "total number of downloads": 1056,
+      "average number of downloads": 88.0,
+      "median number of downloads": 44.0,
+      "recent number of downloads": 428
+    },
+    "citation_stats": {
+      "number of citing papers": 104,
+      "number of self-citations": 37,
+      "self-citations": [
+        "2026ApJ..1008..238R",
+        "2026arXiv261030289R",
+        "2026arXiv260905604W",
+        "2026ApJ..1008..241Y",
+        "2026ApJ..1008..237S",
+        "2026ApJ..1008..239W",
+        "2026MNRAS.551g1467W",
+        "2025arXiv251008689J",
+        "2025MNRAS.538.1517W",
+        "2026ApJ..1008..238R",
+        "2026arXiv261030289R",
+        "2026arXiv260905604W",
+        "2026ApJ..1008..240A",
+        "2026ApJ..1008..241Y",
+        "2026ApJ..1008..237S",
+        "2026ApJ..1008..238R",
+        "2026arXiv261030289R",
+        "2026arXiv260905604W",
+        "2026ApJ..1008..240A",
+        "2026ApJ..1008..241Y",
+        "2026ApJ..1008..239W",
+        "2026arXiv261030289R",
+        "2026arXiv260905604W",
+        "2026ApJ..1008..240A",
+        "2026ApJ..1008..241Y",
+        "2026ApJ..1008..237S",
+        "2026ApJ..1008..238R",
+        "2026arXiv261030289R",
+        "2026MNRAS.551g1467W",
+        "2026arXiv260905604W",
+        "2026ApJ..1008..240A",
+        "2025arXiv251008689J",
+        "2026ApJ..1008..240A",
+        "2026ApJ..1008..237S",
+        "2026arXiv260905604W",
+        "2026arXiv261030289R",
+        "2026MNRAS.551g1467W"
+      ],
+      "total number of citations": 164,
+      "average number of citations": 13.666666666666666,
+      "median number of citations": 10.5,
+      "normalized number of citations": 22.29722222222222,
+      "total number of refereed citations": 100,
+      "average number of refereed citations": 8.333333333333334,
+      "median number of refereed citations": 7.0,
+      "normalized number of refereed citations": 13.991666666666667
+    },
+    "indicators": {
+      "h": 7,
+      "g": 10,
+      "i10": 6,
+      "i100": 0,
+      "m": 1.75,
+      "read10": 155.1610102604578,
+      "tori": 0.24406225951071428,
+      "riq": 123
+    },
+    "skipped_bibcodes": []
+  }
+}
