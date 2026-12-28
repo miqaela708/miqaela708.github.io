@@ -176,6 +176,57 @@
         font-size: 0.75em;
       }
     }
+    
+    /* ---------- Publication Cards ---------- */
+
+.publication-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.publication-card {
+  display: block;
+  text-decoration: none;
+  color: white;
+  background: rgba(10, 20, 35, 0.9);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.publication-card:hover {
+  transform: translateY(-5px);
+  border-color: #8ecae6;
+}
+
+.publication-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.publication-card-info {
+  padding: 18px;
+}
+
+.publication-card-info h3 {
+  color: #8ecae6;
+  font-size: 1.05em;
+  line-height: 1.4;
+  margin: 0 0 10px;
+}
+
+.publication-card-info p {
+  color: #ccc;
+  font-size: 0.85em;
+  line-height: 1.5;
+  margin: 0;
+}
+    
   </style>
 </head>
 
@@ -243,10 +294,11 @@ I am a final-year PhD candidate in the Department of Astronomy at The Ohio State
 
     </div>
 
-    <h2>Publications</h2>
-    <ul id="publication-list">
-      <li>Loading publications from SciX…</li>
-    </ul>
+	<h2>Selected Publications</h2>
+	<div id="publication-grid" class="publication-grid">
+ 	 <p>Loading publications from SciX…</p>
+	</div>
+    
   </section>
 
 <!-- Astrophotography -->
@@ -368,63 +420,54 @@ function closeAstro(event) {
         document.getElementById("coauthor-count").textContent =
           coauthoredPublications.toLocaleString();
 
-        const list = document.getElementById("publication-list");
-        list.replaceChildren();
+        const grid = document.getElementById("publication-grid");
+grid.replaceChildren();
 
-        const papers = [...(data.papers || [])].sort((a, b) =>
-          String(b.year || "").localeCompare(String(a.year || ""))
-        );
+const papers = [...(data.papers || [])].sort((a, b) =>
+  String(b.year || "").localeCompare(String(a.year || ""))
+);
 
-        if (papers.length === 0) {
-          const item = document.createElement("li");
-          item.textContent = "No publications were returned by the SciX library.";
-          list.appendChild(item);
-        }
+// Match your uploaded images to publication titles.
+// Add one entry for each paper you want to display.
+const publicationImages = {
+  "EXACT PUBLICATION TITLE HERE": "images/publications/paper1.jpg",
+  "ANOTHER EXACT PUBLICATION TITLE": "images/publications/paper2.jpg"
+};
 
-        papers.forEach(paper => {
-          const item = document.createElement("li");
-          const title = document.createElement(paper.url ? "a" : "span");
-          title.textContent = paper.title || "Untitled publication";
+papers.forEach(paper => {
+  const card = document.createElement("a");
+  card.className = "publication-card";
 
-          if (paper.url) {
-            title.href = paper.url;
-            title.target = "_blank";
-            title.rel = "noopener noreferrer";
-          }
+  if (paper.url) {
+    card.href = paper.url;
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
+  }
 
-          item.appendChild(title);
+  const img = document.createElement("img");
+  img.src = publicationImages[paper.title] || "images/publications/default.jpg";
+  img.alt = paper.title || "Publication image";
 
-          const details = [
-            Array.isArray(paper.authors) ? paper.authors.join(", ") : paper.authors,
-            paper.journal,
-            paper.year
-          ].filter(Boolean).join(" · ");
+  const info = document.createElement("div");
+  info.className = "publication-card-info";
 
-          if (details) {
-            item.appendChild(document.createTextNode(" (" + details + ")"));
-          }
+  const title = document.createElement("h3");
+  title.textContent = paper.title || "Untitled publication";
 
-          list.appendChild(item);
-        });
+  const details = document.createElement("p");
+  details.textContent = [
+    paper.journal,
+    paper.year
+  ].filter(Boolean).join(" · ");
 
-        if (data.updated_utc) {
-          const updated = new Date(data.updated_utc);
-          status.textContent = "SciX library · Last updated " + updated.toLocaleString();
-        } else {
-          status.textContent = "Publication data loaded from SciX.";
-        }
+  info.appendChild(title);
+  info.appendChild(details);
 
-        if (Number(data.author_not_matched || 0) > 0) {
-          status.textContent += " Some author records need name matching review.";
-        }
-      } catch (error) {
-        console.error("SciX data could not be loaded:", error);
-        status.textContent =
-          "SciX metrics are not available yet. Check that the updater has run successfully and created data/publications.json.";
-        document.getElementById("publication-list").innerHTML =
-          "<li>Publication data will appear after the first successful SciX update.</li>";
-      }
-    }
+  card.appendChild(img);
+  card.appendChild(info);
+
+  grid.appendChild(card);
+});
 
     loadSciXData();
   </script>
