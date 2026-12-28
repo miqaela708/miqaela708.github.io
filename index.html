@@ -249,18 +249,93 @@ I am a final-year PhD candidate in the Department of Astronomy at The Ohio State
     </ul>
   </section>
 
-  <!-- Astrophotography -->
-  <section id="astro">
-    <h1>Astrophotography</h1>
+<!-- Astrophotography -->
+<section id="astro">
+  <h1>Astrophotography</h1>
 
-    <div class="gallery">
-      <img src="images/Eastern_Veil.JPEG" alt="Eastern Veil">
+  <div class="gallery">
+    <button class="astro-card" onclick="openAstro('easternVeil')">
+      <img src="images/Eastern_Veil.JPEG" alt="Eastern Veil Nebula">
+    </button>
+
+    <button class="astro-card" onclick="openAstro('heart')">
       <img src="images/Heart.JPG" alt="Heart Nebula">
+    </button>
+
+    <button class="astro-card" onclick="openAstro('snake')">
       <img src="images/Snake.JPEG" alt="Snake Nebula">
-      <img src="images/Triffid_Lagoon.JPEG" alt="Triffid & Lagoon">
+    </button>
+
+    <button class="astro-card" onclick="openAstro('whirlpool')">
       <img src="images/Whirlpool.JPG" alt="Whirlpool Galaxy">
-    </div>
-  </section>
+    </button>
+  </div>
+</section>
+
+<!-- Popup -->
+<div id="astroPopup" class="astro-popup" onclick="closeAstro(event)">
+  <div class="astro-popup-content">
+    <button class="close-popup" onclick="closeAstro()">×</button>
+    <h2 id="popupTitle"></h2>
+    <p id="popupDescription"></p>
+    <div id="popupDetails"></div>
+  </div>
+</div>
+
+<script>
+const astroInfo = {
+  easternVeil: {
+    title: "Eastern Veil Nebula",
+    description: "Add your description of the Eastern Veil Nebula here.",
+    details: ""
+  },
+
+  heart: {
+    title: "Heart Nebula",
+    description: "Add your description of the Heart Nebula here.",
+    details: ""
+  },
+
+  snake: {
+    title: "Snake Nebula",
+    description: "Add your description of the Snake Nebula here.",
+    details: ""
+  },
+
+  whirlpool: {
+    title: "M51 — The Whirlpool Galaxy",
+    description: "Here is M51 the Whirlpool Galaxy in the constellation of Canes Venatici (near the famous asterism the Big Dipper)! It is nearly face-on, which gives us a clear view of its parts. You can see the red bulges in both galaxies, which indicates an older population of stars. The blue arms indicate a population of young, hot, and blue stars, which do not live very far away from the arm they were born in. This galaxy is filled with lots of gas and dust, and it is interacting with its companion galaxy, NGC 5195! M51 has a redshift of 0.00154, meaning its spectral lines are shifted due to the expansion of the universe and its motion relative to us. What a beauty.",
+    details: `
+      <p><strong>Date:</strong> May 4, 2019</p>
+      <p><strong>Location:</strong> Fort Davis, Texas</p>
+      <p><strong>OTA:</strong> Stellarvue SVT 80</p>
+      <p><strong>Mount:</strong> Celestron Advanced VX</p>
+      <p><strong>Guide Scope:</strong> Orion 50mm Mini</p>
+      <p><strong>Guide Camera:</strong> ZWO ASI 120MM</p>
+      <p><strong>Camera:</strong> Nikon D5300</p>
+      <p><strong>Subframes:</strong> 30 × 300s</p>
+      <p><strong>Temperature:</strong> 43.5–48.3 Degrees</p>
+    `
+  }
+};
+
+function openAstro(target) {
+  const info = astroInfo[target];
+
+  document.getElementById("popupTitle").textContent = info.title;
+  document.getElementById("popupDescription").textContent = info.description;
+  document.getElementById("popupDetails").innerHTML = info.details;
+
+  document.getElementById("astroPopup").style.display = "flex";
+}
+
+function closeAstro(event) {
+  if (!event || event.target.id === "astroPopup" ||
+      event.target.classList.contains("close-popup")) {
+    document.getElementById("astroPopup").style.display = "none";
+  }
+}
+</script>
 
   <footer>
     © 2026 Miqaela Weller
