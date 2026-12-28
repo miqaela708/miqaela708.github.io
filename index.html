@@ -1,7 +1,9 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Miqaela Weller</title>
 
   <style>
@@ -10,13 +12,12 @@
       margin: 0;
       font-family: Arial, sans-serif;
       color: white;
-      background-image: url("images/background.jpg"); /* optional */
+      background-image: url("images/background.jpg");
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
     }
 
-    /* dark overlay for readability */
     body::before {
       content: "";
       position: fixed;
@@ -30,6 +31,7 @@
       position: sticky;
       top: 0;
       display: flex;
+      flex-wrap: wrap;
       gap: 25px;
       padding: 15px 30px;
       background: rgba(0,0,0,0.75);
@@ -57,6 +59,87 @@
       font-size: 2.5em;
     }
 
+    /* ---------- Research Metrics ---------- */
+    .metrics {
+      margin: 35px 0;
+      padding: 25px;
+      max-width: 700px;
+      background: rgba(10, 20, 35, 0.85);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+    }
+
+    .metrics h2 {
+      font-size: 1.3em;
+      margin-top: 0;
+      margin-bottom: 25px;
+    }
+
+    .metric-summary {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .metric-card {
+      background: rgba(255,255,255,0.08);
+      padding: 18px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .metric-number {
+      display: block;
+      font-size: 2.3em;
+      font-weight: bold;
+      color: #8ecaff;
+      margin-bottom: 5px;
+    }
+
+    .metric-label {
+      font-size: 0.9em;
+      color: #ddd;
+    }
+
+    .metric-row {
+      margin: 18px 0;
+    }
+
+    .metric-row-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.95em;
+    }
+
+    .metric-bar {
+      height: 10px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .metric-fill {
+      height: 100%;
+      border-radius: 10px;
+      background: #72b8e8;
+    }
+
+    .metric-fill.second {
+      background: #a9a1e8;
+    }
+
+    .metric-fill.coauthor {
+      background: #7bc9b0;
+    }
+
+    .metrics-note {
+      font-size: 0.75em;
+      color: #bbb;
+      margin-top: 20px;
+    }
+
     /* ---------- Publications ---------- */
     ul {
       line-height: 1.8;
@@ -80,6 +163,16 @@
       padding: 30px;
       opacity: 0.8;
       font-size: 0.9em;
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 50px 7%;
+      }
+
+      .metric-summary {
+        grid-template-columns: 1fr 1fr;
+      }
     }
   </style>
 </head>
@@ -120,10 +213,70 @@
   <!-- Publications -->
   <section id="publications">
     <h1>Publications & Presentations</h1>
-    <ul>
-      <li>Weller et al. (2024), <i>The Astrophysical Journal</i></li>
-      <li>AAS 243 Poster Presentation</li>
-      <li>Invited Talk — Texas Star Party</li>
+
+    <!-- Research Metrics -->
+    <div class="metrics">
+
+      <h2>Research Metrics</h2>
+
+      <div class="metric-summary">
+
+        <div class="metric-card">
+          <span class="metric-number" id="h-index">—</span>
+          <span class="metric-label">h-index</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-number" id="total-papers">—</span>
+          <span class="metric-label">Publications in SciX library</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-number" id="total-citations">—</span>
+          <span class="metric-label">Citations</span>
+        </div>
+
+      </div>
+
+      <div class="metric-row">
+        <div class="metric-row-header">
+          <span>First Author</span>
+          <strong id="first-author-count">—</strong>
+        </div>
+        <div class="metric-bar">
+          <div class="metric-fill" id="first-author-bar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="metric-row">
+        <div class="metric-row-header">
+          <span>Second Author</span>
+          <strong id="second-author-count">—</strong>
+        </div>
+        <div class="metric-bar">
+          <div class="metric-fill second" id="second-author-bar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="metric-row">
+        <div class="metric-row-header">
+          <span>Other Co-author</span>
+          <strong id="other-coauthor-count">—</strong>
+        </div>
+        <div class="metric-bar">
+          <div class="metric-fill coauthor" id="other-coauthor-bar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <p class="metrics-note" id="metrics-updated">
+        Loading publication statistics from SciX…
+      </p>
+
+    </div>
+
+    <h2>Publications</h2>
+    <ul id="publication-list">
+      <li>Loading publications from SciX…</li>
     </ul>
   </section>
 
@@ -139,8 +292,105 @@
   </section>
 
   <footer>
-    © 2025 Miqaela Weller
+    © 2026 Miqaela Weller
   </footer>
+
+  <script>
+    // This JSON file is generated by the GitHub Actions SciX updater.
+    // Keep it in the repository at data/publications.json.
+    async function loadSciXData() {
+      const status = document.getElementById("metrics-updated");
+
+      try {
+        const response = await fetch("data/publications.json", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error("Could not load data/publications.json (HTTP " + response.status + ").");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("h-index").textContent = data.h_index ?? "—";
+        document.getElementById("total-papers").textContent =
+          Number(data.total_publications ?? (data.papers || []).length).toLocaleString();
+        document.getElementById("total-citations").textContent =
+          data.total_citations == null ? "—" : Number(data.total_citations).toLocaleString();
+
+        const counts = [
+          ["first_author", "first-author-count", "first-author-bar"],
+          ["second_author", "second-author-count", "second-author-bar"],
+          ["other_coauthor", "other-coauthor-count", "other-coauthor-bar"]
+        ];
+
+        const values = counts.map(([key]) => Number(data[key] || 0));
+        const maxCount = Math.max(1, ...values);
+
+        counts.forEach(([key, countId, barId]) => {
+          const count = Number(data[key] || 0);
+          document.getElementById(countId).textContent = count.toLocaleString();
+          document.getElementById(barId).style.width = (count / maxCount * 100) + "%";
+        });
+
+        const list = document.getElementById("publication-list");
+        list.replaceChildren();
+
+        const papers = [...(data.papers || [])].sort((a, b) =>
+          String(b.year || "").localeCompare(String(a.year || ""))
+        );
+
+        if (papers.length === 0) {
+          const item = document.createElement("li");
+          item.textContent = "No publications were returned by the SciX library.";
+          list.appendChild(item);
+        }
+
+        papers.forEach(paper => {
+          const item = document.createElement("li");
+          const title = document.createElement(paper.url ? "a" : "span");
+          title.textContent = paper.title || "Untitled publication";
+
+          if (paper.url) {
+            title.href = paper.url;
+            title.target = "_blank";
+            title.rel = "noopener noreferrer";
+          }
+
+          item.appendChild(title);
+
+          const details = [
+            Array.isArray(paper.authors) ? paper.authors.join(", ") : paper.authors,
+            paper.journal,
+            paper.year
+          ].filter(Boolean).join(" · ");
+
+          if (details) {
+            item.appendChild(document.createTextNode(" (" + details + ")"));
+          }
+
+          list.appendChild(item);
+        });
+
+        if (data.updated_utc) {
+          const updated = new Date(data.updated_utc);
+          status.textContent = "SciX library · Last updated " + updated.toLocaleString();
+        } else {
+          status.textContent = "Publication data loaded from SciX.";
+        }
+
+        if (Number(data.author_not_matched || 0) > 0) {
+          status.textContent += " Some author records need name matching review.";
+        }
+      } catch (error) {
+        console.error("SciX data could not be loaded:", error);
+        status.textContent =
+          "SciX metrics are not available yet. Check that the updater has run successfully and created data/publications.json.";
+        document.getElementById("publication-list").innerHTML =
+          "<li>Publication data will appear after the first successful SciX update.</li>";
+      }
+    }
+
+    loadSciXData();
+  </script>
 
 </body>
 </html>
+```
