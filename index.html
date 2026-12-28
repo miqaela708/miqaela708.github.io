@@ -437,7 +437,7 @@ function closeAstro(event) {
 
       // Match uploaded images to publication titles.
       const publicationImages = {
-        "EXACT PUBLICATION TITLE HERE": "images/publications/paper1.jpg",
+        "The LBT Y$_{\\rm p}$ Project VI: Gas-Phase Chemical Abundance Patterns of Metal-Poor Nebulae": "images/publications/LBTVI.jpg",
         "ANOTHER EXACT PUBLICATION TITLE": "images/publications/paper2.jpg"
       };
 
@@ -459,7 +459,7 @@ function closeAstro(event) {
         info.className = "publication-card-info";
 
         const title = document.createElement("h3");
-        title.textContent = paper.title || "Untitled publication";
+        title.innerHTML = paper.title || "Untitled publication";
 
         const details = document.createElement("p");
         details.textContent = [
