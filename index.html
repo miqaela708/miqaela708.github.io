@@ -63,7 +63,7 @@
     .metrics {
       margin: 35px 0;
       padding: 25px;
-      max-width: 700px;
+      max-width: 900px;
       background: rgba(10, 20, 35, 0.85);
       border: 1px solid rgba(255,255,255,0.2);
       border-radius: 12px;
@@ -77,9 +77,9 @@
 
     .metric-summary {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
-      margin-bottom: 30px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
     }
 
     .metric-card {
@@ -102,36 +102,29 @@
       color: #ddd;
     }
 
-    .metric-row {
-      margin: 18px 0;
+    .authorship-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.18);
     }
 
-    .metric-row-header {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      font-size: 0.95em;
+    .authorship-item {
+      text-align: center;
     }
 
-    .metric-bar {
-      height: 10px;
-      background: rgba(255,255,255,0.15);
-      border-radius: 10px;
-      overflow: hidden;
+    .authorship-number {
+      display: block;
+      font-size: 1.45em;
+      font-weight: bold;
+      color: #fff;
+      margin-bottom: 4px;
     }
 
-    .metric-fill {
-      height: 100%;
-      border-radius: 10px;
-      background: #72b8e8;
-    }
-
-    .metric-fill.second {
-      background: #a9a1e8;
-    }
-
-    .metric-fill.coauthor {
-      background: #7bc9b0;
+    .authorship-label {
+      font-size: 0.85em;
+      color: #ddd;
     }
 
     .metrics-note {
@@ -170,8 +163,23 @@
         padding: 50px 7%;
       }
 
-      .metric-summary {
-        grid-template-columns: 1fr 1fr;
+      .metric-summary,
+      .authorship-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .metric-card {
+        padding: 12px 6px;
+      }
+
+      .metric-number {
+        font-size: 1.8em;
+      }
+
+      .metric-label,
+      .authorship-label {
+        font-size: 0.75em;
       }
     }
   </style>
@@ -238,33 +246,18 @@
 
       </div>
 
-      <div class="metric-row">
-        <div class="metric-row-header">
-          <span>First Author</span>
-          <strong id="first-author-count">—</strong>
+      <div class="authorship-summary">
+        <div class="authorship-item">
+          <span class="authorship-number" id="first-author-count">—</span>
+          <span class="authorship-label">First author</span>
         </div>
-        <div class="metric-bar">
-          <div class="metric-fill" id="first-author-bar" style="width:0%"></div>
+        <div class="authorship-item">
+          <span class="authorship-number" id="second-author-count">—</span>
+          <span class="authorship-label">Second author</span>
         </div>
-      </div>
-
-      <div class="metric-row">
-        <div class="metric-row-header">
-          <span>Second Author</span>
-          <strong id="second-author-count">—</strong>
-        </div>
-        <div class="metric-bar">
-          <div class="metric-fill second" id="second-author-bar" style="width:0%"></div>
-        </div>
-      </div>
-
-      <div class="metric-row">
-        <div class="metric-row-header">
-          <span>Other Co-author</span>
-          <strong id="other-coauthor-count">—</strong>
-        </div>
-        <div class="metric-bar">
-          <div class="metric-fill coauthor" id="other-coauthor-bar" style="width:0%"></div>
+        <div class="authorship-item">
+          <span class="authorship-number" id="other-coauthor-count">—</span>
+          <span class="authorship-label">Other co-author</span>
         </div>
       </div>
 
@@ -315,20 +308,12 @@
         document.getElementById("total-citations").textContent =
           data.total_citations == null ? "—" : Number(data.total_citations).toLocaleString();
 
-        const counts = [
-          ["first_author", "first-author-count", "first-author-bar"],
-          ["second_author", "second-author-count", "second-author-bar"],
-          ["other_coauthor", "other-coauthor-count", "other-coauthor-bar"]
-        ];
-
-        const values = counts.map(([key]) => Number(data[key] || 0));
-        const maxCount = Math.max(1, ...values);
-
-        counts.forEach(([key, countId, barId]) => {
-          const count = Number(data[key] || 0);
-          document.getElementById(countId).textContent = count.toLocaleString();
-          document.getElementById(barId).style.width = (count / maxCount * 100) + "%";
-        });
+        document.getElementById("first-author-count").textContent =
+          Number(data.first_author || 0).toLocaleString();
+        document.getElementById("second-author-count").textContent =
+          Number(data.second_author || 0).toLocaleString();
+        document.getElementById("other-coauthor-count").textContent =
+          Number(data.other_coauthor || 0).toLocaleString();
 
         const list = document.getElementById("publication-list");
         list.replaceChildren();
