@@ -226,6 +226,107 @@
   line-height: 1.5;
   margin: 0;
 }
+
+
+/* ---------- Astrophotography Lightbox ---------- */
+
+.astro-popup {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.94);
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.astro-popup-content {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  max-height: 95vh;
+  display: flex;
+  flex-direction: column;
+  background: #101820;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.7);
+}
+
+.astro-popup-content > img {
+  width: 100%;
+  height: 65vh;
+  object-fit: contain;
+  background: #050505;
+  display: block;
+}
+
+.astro-caption {
+  padding: 22px 30px;
+  color: white;
+  overflow-y: auto;
+  max-height: 30vh;
+}
+
+.astro-caption h2 {
+  color: #8ecae6;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.astro-caption p {
+  line-height: 1.7;
+  color: #ddd;
+}
+
+#popupDetails {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 5px 20px;
+  margin-top: 15px;
+}
+
+#popupDetails p {
+  margin: 3px 0;
+  font-size: 0.9em;
+}
+
+.close-popup {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  z-index: 2;
+  color: white;
+  background: rgba(0, 0, 0, 0.7);
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.close-popup:hover {
+  background: #8ecae6;
+  color: #101820;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .astro-popup {
+    padding: 10px;
+  }
+
+  .astro-popup-content > img {
+    height: 50vh;
+  }
+
+  .astro-caption {
+    padding: 15px;
+    max-height: 40vh;
+  }
+}
     
   </style>
 </head>
@@ -302,37 +403,46 @@ I am a final-year PhD candidate in the Department of Astronomy at The Ohio State
   </section>
 
 <!-- Astrophotography -->
-<section id="astro">
-  <h1>Astrophotography</h1>
+
+<section id="astrophotography">
+  <h2>Astrophotography</h2>
 
   <div class="gallery">
-    <button class="astro-card" onclick="openAstro('easternVeil')">
+
+    <button onclick="openAstro('easternVeil', 'images/Eastern_Veil.JPEG')">
       <img src="images/Eastern_Veil.JPEG" alt="Eastern Veil Nebula">
     </button>
 
-    <button class="astro-card" onclick="openAstro('heart')">
+    <button onclick="openAstro('heart', 'images/Heart.JPG')">
       <img src="images/Heart.JPG" alt="Heart Nebula">
     </button>
 
-    <button class="astro-card" onclick="openAstro('snake')">
+    <button onclick="openAstro('snake', 'images/Snake.JPEG')">
       <img src="images/Snake.JPEG" alt="Snake Nebula">
     </button>
 
-    <button class="astro-card" onclick="openAstro('whirlpool')">
+    <button onclick="openAstro('whirlpool', 'images/Whirlpool.JPG')">
       <img src="images/Whirlpool.JPG" alt="Whirlpool Galaxy">
     </button>
+
   </div>
 </section>
 
+
 <!-- Popup -->
+
 <div id="astroPopup" class="astro-popup" onclick="closeAstro(event)">
   <div class="astro-popup-content">
-    <button class="close-popup" onclick="closeAstro()">×</button>
-    <h2 id="popupTitle"></h2>
-    <p id="popupDescription"></p>
-    <div id="popupDetails"></div>
+    <button class="close-popup" onclick="closeAstro(event)">×</button>
+    <img id="popupImage" src="" alt="Enlarged astrophotography image">
+    <div class="astro-caption">
+      <h2 id="popupTitle"></h2>
+      <p id="popupDescription"></p>
+      <div id="popupDetails"></div>
+    </div>
   </div>
 </div>
+
 
 <script>
 const astroInfo = {
@@ -371,20 +481,32 @@ const astroInfo = {
   }
 };
 
-function openAstro(target) {
+
+function openAstro(target, imagePath) {
   const info = astroInfo[target];
+
+  if (!info) return;
 
   document.getElementById("popupTitle").textContent = info.title;
   document.getElementById("popupDescription").textContent = info.description;
   document.getElementById("popupDetails").innerHTML = info.details;
 
+  const popupImage = document.getElementById("popupImage");
+  popupImage.src = imagePath;
+  popupImage.alt = info.title;
+
   document.getElementById("astroPopup").style.display = "flex";
+  document.body.style.overflow = "hidden";
 }
 
 function closeAstro(event) {
-  if (!event || event.target.id === "astroPopup" ||
-      event.target.classList.contains("close-popup")) {
+  if (
+    !event ||
+    event.target.id === "astroPopup" ||
+    event.target.classList.contains("close-popup")
+  ) {
     document.getElementById("astroPopup").style.display = "none";
+    document.body.style.overflow = "";
   }
 }
 </script>
