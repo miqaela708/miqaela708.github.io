@@ -388,6 +388,68 @@
   line-height: 1.8;
 }
 
+
+/* ---------- Original Planetarium Shows ---------- */
+
+#outreach > h2 {
+  font-size: 2.3em;
+  color: #8ecae6;
+  margin-bottom: 25px;
+}
+
+#outreach > h3 {
+  font-size: 1.6em;
+  color: #8ecae6;
+  margin-top: 40px;
+  margin-bottom: 25px;
+}
+
+.show-feature {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 30px;
+  align-items: center;
+  margin: 30px 0;
+  padding: 22px;
+  background: rgba(10, 20, 35, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+}
+
+.show-image img {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.show-description h4 {
+  color: #8ecae6;
+  font-size: 1.3em;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.show-description p {
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* Stack image above description on smaller screens */
+@media (max-width: 700px) {
+  .show-feature {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .show-image {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+
     
   </style>
 </head>
@@ -466,6 +528,7 @@ I am a final-year PhD candidate in the Department of Astronomy at The Ohio State
 
 <!-- Outreach -->
 
+
 <section id="outreach">
   <h2>Outreach</h2>
   <p>
@@ -475,15 +538,32 @@ I am a final-year PhD candidate in the Department of Astronomy at The Ohio State
     I am also an active member of a local astronomy club, where I give presentations across the United States and engage regularly with amateur astronomers. This provides opportunities to share current astronomical research with an enthusiastic and knowledgeable community. I have listed some relevant outreach talks below as well.
   </p>
   <h3>Original Planetarium Shows</h3>
-  <h4><em>Cosmic Creeps and Celestial Treats</em></h4>
-  <p>
-    <em>Cosmic Creeps and Celestial Treats</em> is an original Halloween-themed planetarium show that I developed to bring astronomy to the public in a fun and approachable way. I created the scientific content and narrative, weaving Halloween themes into an exploration of astronomical objects and phenomena, using the holiday as an engaging entry point to real astrophysics.
-  </p>
-  <h4><em>Beyond the Comets</em></h4>
-  <p>
-    <em>Beyond the Comets</em> is an original planetarium show that I developed to introduce audiences to the history, science, and cultural significance of the Messier objects. I created the show’s scientific content and narrative, using the Messier catalog as a framework for exploring the evolution of nebulae, stars, and galaxies while connecting modern astronomy with the history of observational astronomy. The show has been presented to the public and has also been integrated into undergraduate general education courses, extending its use <strong>beyond</strong> traditional public outreach.
-  </p>
+  <div class="show-feature">
+    <div class="show-image">
+      <img src="images/CosmicCreepsTitle.png"
+           alt="Cosmic Creeps and Celestial Treats planetarium show title">
+    </div>
+    <div class="show-description">
+      <h4>Cosmic Creeps and Celestial Treats</h4>
+      <p>
+        <em>Cosmic Creeps and Celestial Treats</em> is an original Halloween-themed planetarium show that I developed to bring astronomy to the public in a fun and approachable way. I created the scientific content and narrative, weaving Halloween themes into an exploration of astronomical objects and phenomena, using the holiday as an engaging entry point to real astrophysics.
+      </p>
+    </div>
+  </div>
+  <div class="show-feature">
+    <div class="show-image">
+      <img src="images/BtCTitle_Miqaela.png"
+           alt="Beyond the Comets planetarium show title">
+    </div>
+    <div class="show-description">
+      <h4>Beyond the Comets</h4>
+      <p>
+        <em>Beyond the Comets</em> is an original planetarium show that I developed to introduce audiences to the history, science, and cultural significance of the Messier objects. I created the show’s scientific content and narrative, using the Messier catalog as a framework for exploring the evolution of nebulae, stars, and galaxies while connecting modern astronomy with the history of observational astronomy. The show has been presented to the public and has also been integrated into undergraduate general education courses, extending its use <strong>beyond</strong> traditional public outreach.
+      </p>
+    </div>
+  </div>
 </section>
+
 
 
 <!-- Astrophotography -->
