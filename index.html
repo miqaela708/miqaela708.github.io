@@ -469,7 +469,9 @@ function closeAstro(event) {
         info.className = "publication-card-info";
 
         const title = document.createElement("h3");
-        title.innerHTML = paper.title || "Untitled publication";
+        title.innerHTML = (paper.title || "Untitled publication")
+ 	 .replace(/\$\\?_?\{\\?rm\s+p\}\$/g, '<sub>p</sub>')
+ 	 .replace(/\$\\?_?p\$/g, '<sub>p</sub>');
 
         const details = document.createElement("p");
         details.textContent = [
