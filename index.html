@@ -265,23 +265,36 @@
   display: block;
 }
 
+
 .astro-caption {
   padding: 22px 30px;
   color: white;
-  overflow-y: auto;
+  overflow-y: scroll;
   max-height: 30vh;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff #263442;
 }
 
-.astro-caption h2 {
-  color: #8ecae6;
-  margin-top: 0;
-  margin-bottom: 12px;
+/* Chrome, Safari, and Edge */
+.astro-caption::-webkit-scrollbar {
+  width: 10px;
 }
 
-.astro-caption p {
-  line-height: 1.7;
-  color: #ddd;
+.astro-caption::-webkit-scrollbar-track {
+  background: #263442;
+  border-radius: 10px;
 }
+
+.astro-caption::-webkit-scrollbar-thumb {
+  background: #ffffff;
+  border-radius: 10px;
+  border: 2px solid #263442;
+}
+
+.astro-caption::-webkit-scrollbar-thumb:hover {
+  background: #8ecae6;
+}
+
 
 #popupDetails {
   display: grid;
@@ -530,7 +543,7 @@ I am a final-year PhD candidate in the Department of Astronomy at The Ohio State
 
 
 <section id="outreach">
-  <h2>Outreach</h2>
+ <h1>Outreach</h1>
   <p>
     My outreach centers on developing original planetarium content and creating engaging experiences that make astronomy accessible to the public. As the lead planetarium presenter at the Arne Slettebak Planetarium at The Ohio State University, I develop and present full shows from concept through delivery, while also regularly presenting programs such as <em>Night Sky 101</em>, <em>Tour of the Solar System</em>, and <em>Wayfinders: Waves, Winds, and Stars</em>. I have reached over <strong>15,000</strong> visitors through more than <strong>200</strong> planetarium programs, public observing, and community events. My original planetarium shows are described below!
   </p>
